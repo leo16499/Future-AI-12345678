@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DrawNote</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ── Top bar ── -->
+<header id="topbar">
+  <button id="btn-menu-toggle" aria-label="Toggle sidebar">☰</button>
+  <span class="logo">✏️ DrawNote</span>
+  <input id="nb-name" type="text" value="Untitled Notebook" aria-label="Notebook name">
+  <div class="topbar-sep"></div>
+  <button id="btn-new-nb" title="New notebook">+ New</button>
+  <button id="btn-open-nb" title="Open notebook">📂 Open</button>
+  <div class="spacer"></div>
+  <button id="btn-export" title="Export page as PNG">⬇ Export PNG</button>
+</header>
+
+<div id="app">
+
+  <!-- ── Sidebar: pages ── -->
+  <aside id="sidebar">
+    <div id="sidebar-header">
+      Pages
+      <button id="btn-add-page" title="Add page">+</button>
+    </div>
+    <div id="page-list"></div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main id="main">
+
+    <!-- ── Toolbar ── -->
+    <div id="toolbar" role="toolbar" aria-label="Drawing tools">
+      <!-- Draw tools -->
+      <button class="tool-btn" data-tool="pen"       title="Pen (P)">✒️</button>
+      <button class="tool-btn" data-tool="highlighter" title="Highlighter (H)">🖊</button>
+      <button class="tool-btn" data-tool="eraser"    title="Eraser (E)">🧹</button>
+      <div class="toolbar-sep"></div>
+      <!-- Shapes -->
+      <button class="tool-btn" data-tool="line"       title="Line (L)">╱</button>
+      <button class="tool-btn" data-tool="rect"       title="Rectangle (R)">▭</button>
+      <button class="tool-btn" data-tool="rect-fill"  title="Filled rectangle">▬</button>
+      <button class="tool-btn" data-tool="ellipse"    title="Ellipse">◯</button>
+      <button class="tool-btn" data-tool="ellipse-fill" title="Filled ellipse">⬤</button>
+      <button class="tool-btn" data-tool="text"       title="Text (T)">T</button>
+      <button class="tool-btn" data-tool="pan"        title="Pan (Space)">✋</button>
+      <div class="toolbar-sep"></div>
+      <!-- Color -->
+      <div id="color-picker-wrapper">
+        <div id="color-btn" title="Pick color" role="button" tabindex="0" aria-label="Color picker"></div>
+        <input id="color-input" type="color" value="#000000" tabindex="-1">
+      </div>
+      <div id="color-palette" aria-label="Color palette"></div>
+      <div class="toolbar-sep"></div>
+      <!-- Stroke width -->
+      <span class="label-sm">Size</span>
+      <input id="stroke-slider" type="range" min="1" max="60" value="4" aria-label="Stroke size">
+      <span id="stroke-preview">
+        <svg width="22" height="22"><circle cx="11" cy="11" r="2" fill="#000"/></svg>
+      </span>
+      <div class="toolbar-sep"></div>
+      <!-- Opacity -->
+      <span class="label-sm opacity-lbl">Opacity</span>
+      <input id="opacity-slider" type="range" min="0.05" max="1" step="0.05" value="1" aria-label="Opacity">
+      <div class="toolbar-sep"></div>
+      <!-- Undo/Redo/Clear -->
+      <button class="tool-btn" id="btn-undo" title="Undo (Ctrl+Z)">↩</button>
+      <button class="tool-btn" id="btn-redo" title="Redo (Ctrl+Y)">↪</button>
+      <button class="tool-btn" id="btn-clear" title="Clear page">🗑</button>
+    </div>
+
+    <!-- ── Canvas ── -->
+    <div id="canvas-wrapper">
+      <div id="canvas-scroll">
+        <canvas id="drawing-canvas" aria-label="Drawing canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- ── Status bar ── -->
+    <div id="statusbar">
+      <span id="zoom-controls">
+        <button id="btn-zoom-out" aria-label="Zoom out">−</button>
+        <span id="zoom-label">50%</span>
+        <button id="btn-zoom-in" aria-label="Zoom in">+</button>
+        <button id="btn-zoom-fit" title="Fit to window" style="font-size:10px;padding:0 6px;">Fit</button>
+      </span>
+      <span>Ctrl+scroll to zoom · P=Pen · H=Highlighter · E=Eraser · T=Text · Space=Pan</span>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Notebook browser modal ── -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Open notebook">
+  <div id="modal">
+    <h2>📒 Your Notebooks</h2>
+    <div id="nb-list"></div>
+    <button id="modal-close">Close</button>
+  </div>
+</div>
+
+<script src="/static/js/drawing.js"></script>
+</body>
+</html>
